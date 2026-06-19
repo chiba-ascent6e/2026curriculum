@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASCENT-6E Personal Schedule</title>
+  <meta name="description" content="ASCENT-6E students can view their personal program schedule.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="ASCENT-6E Personal Schedule Home">
+      <span class="brand-mark">A6</span>
+      <span>
+        <strong>ASCENT-6E</strong>
+        <small>Personal Schedule</small>
+      </span>
+    </a>
+    <nav class="top-nav" aria-label="Page navigation">
+      <a href="#lookup">Lookup</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#help">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="lookup">
+      <div class="hero-copy">
+        <p class="eyebrow">2026 Curriculum</p>
+        <h1>自分のASCENT-6Eスケジュールを確認</h1>
+        <p class="hero-lead">
+          学生番号と氏名を入力すると、必修講座と選択講座をまとめて確認できます。
+          このデモ版では、すべての選択講座を選択した前提で表示します。
+        </p>
+      </div>
+
+      <form class="lookup-card" id="lookupForm">
+        <div class="form-row">
+          <label for="studentId">学生番号 / Student ID</label>
+          <input id="studentId" name="studentId" type="text" inputmode="text" autocomplete="off" placeholder="例：26001" required>
+        </div>
+        <div class="form-row">
+          <label for="studentName">氏名 / Name</label>
+          <input id="studentName" name="studentName" type="text" autocomplete="name" placeholder="例：山田 太郎" required>
+        </div>
+        <button type="submit" class="primary-btn">My Scheduleを見る</button>
+        <p class="form-note">Demo mode: 任意の学生番号・氏名で表示できます。</p>
+      </form>
+    </section>
+
+    <section class="dashboard is-hidden" id="dashboard" aria-live="polite">
+      <aside class="student-panel">
+        <div class="mini-label">Student</div>
+        <h2 id="studentGreeting">こんにちは</h2>
+        <p id="studentMeta">Your ASCENT-6E schedule is ready.</p>
+
+        <div class="stats-grid" aria-label="Schedule summary">
+          <div class="stat-card">
+            <span id="totalCount">0</span>
+            <small>Programs</small>
+          </div>
+          <div class="stat-card">
+            <span id="requiredCount">0</span>
+            <small>Required</small>
+          </div>
+          <div class="stat-card">
+            <span id="electiveCount">0</span>
+            <small>Elective</small>
+          </div>
+        </div>
+
+        <div class="next-card" id="nextCard">
+          <div class="mini-label">Next Program</div>
+          <h3>Loading...</h3>
+          <p></p>
+        </div>
+
+        <div class="notice-card">
+          <strong>Note</strong>
+          <p>このページは試作版です。日程・会場・実施方法は変更される可能性があります。</p>
+        </div>
+      </aside>
+
+      <section class="schedule-panel" id="schedule">
+        <div class="schedule-toolbar">
+          <div>
+            <p class="eyebrow">Your Schedule</p>
+            <h2>Program Timeline</h2>
+          </div>
+          <div class="view-tools">
+            <label class="search-box">
+              <span>Search</span>
+              <input id="keywordInput" type="search" placeholder="講座名・講師・内容で検索">
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-row" role="tablist" aria-label="Schedule filters">
+          <button class="filter-btn is-active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="required" type="button">必修</button>
+          <button class="filter-btn" data-filter="elective" type="button">選択</button>
+          <button class="filter-btn" data-filter="online" type="button">Online</button>
+          <button class="filter-btn" data-filter="inperson" type="button">対面</button>
+          <button class="filter-btn" data-filter="ondemand" type="button">On-demand</button>
+          <button class="filter-btn" data-filter="tbd" type="button">TBA</button>
+        </div>
+
+        <div class="month-nav" id="monthNav" aria-label="Month shortcut"></div>
+
+        <div id="scheduleList" class="schedule-list"></div>
+        <p class="empty-message is-hidden" id="emptyMessage">条件に合う講座がありません。</p>
+      </section>
+    </section>
+
+    <section class="help-section" id="help">
+      <h2>How to update later</h2>
+      <p>
+        今後、学生ごとに選択講座を分けたい場合は、<code>data/students.sample.json</code> の形式を参考に
+        学生番号・氏名・courseIds を用意し、<code>script.js</code> のデモモード部分を差し替えます。
+      </p>
+    </section>
+  </main>
+
+  <dialog id="courseDialog" class="course-dialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close dialog">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>© Chiba University ASCENT-6E</span>
+    <span>Schedule Portal Prototype</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
